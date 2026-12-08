@@ -1,0 +1,22 @@
+{
+  "blocks": {
+    "carousel_name": "Google Reviews Carousel",
+    "grid_name": "Google Reviews Grid",
+    "badge_name": "Google Rating Badge",
+    "floating_name": "Google Floating Badge"
+  },
+  "settings": {
+    "heading": "Heading",
+    "layout": "Layout",
+    "layout_carousel": "Carousel",
+    "layout_grid": "Grid",
+    "columns": "Desktop columns",
+    "max_reviews": "Reviews to show",
+    "min_rating": "Minimum stars",
+    "accent": "Accent color",
+    "autoplay": "Autoplay carousel",
+    "position": "Corner position",
+    "position_bottom_left": "Bottom left",
+    "position_bottom_right": "Bottom right"
+  }
+}

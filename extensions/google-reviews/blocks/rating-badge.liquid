@@ -1,0 +1,32 @@
+<div
+  class="gr-widget gr-widget--badge"
+  data-gr-widget
+  data-gr-mode="badge"
+  data-shop="{{ shop.permanent_domain }}"
+  data-accent="{{ block.settings.accent }}"
+  data-powered-label="{{ 'storefront.powered_by_google' | t }}"
+  style="--gr-accent: {{ block.settings.accent }};"
+  {{ block.shopify_attributes }}
+>
+  <div class="gr-track" data-gr-track aria-live="polite" aria-label="{{ 'storefront.loading_reviews' | t }}">
+    <div class="gr-skeleton gr-skeleton--badge" aria-hidden="true"></div>
+  </div>
+</div>
+
+{{ 'reviews.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'reviews.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:blocks.badge_name",
+  "target": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:settings.accent",
+      "default": "#008060"
+    }
+  ]
+}
+{% endschema %}

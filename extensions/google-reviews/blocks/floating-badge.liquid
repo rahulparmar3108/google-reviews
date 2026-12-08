@@ -1,0 +1,40 @@
+<div
+  class="gr-widget gr-widget--floating gr-floating--{{ block.settings.position }}"
+  data-gr-widget
+  data-gr-mode="floating"
+  data-shop="{{ shop.permanent_domain }}"
+  data-accent="{{ block.settings.accent }}"
+  data-powered-label="{{ 'storefront.powered_by_google' | t }}"
+  style="--gr-accent: {{ block.settings.accent }};"
+  {{ block.shopify_attributes }}
+>
+  <div class="gr-track" data-gr-track aria-live="polite"></div>
+</div>
+
+{{ 'reviews.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'reviews.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:blocks.floating_name",
+  "target": "body",
+  "settings": [
+    {
+      "type": "select",
+      "id": "position",
+      "label": "t:settings.position",
+      "options": [
+        { "value": "bottom-left", "label": "t:settings.position_bottom_left" },
+        { "value": "bottom-right", "label": "t:settings.position_bottom_right" }
+      ],
+      "default": "bottom-left"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "t:settings.accent",
+      "default": "#008060"
+    }
+  ]
+}
+{% endschema %}

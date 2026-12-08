@@ -1,0 +1,121 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model Shop {
+  id            String            @id @default(cuid())
+  domain        String            @unique
+  accessToken   String            @default("")
+  plan          String            @default("free") // free | pro
+  installedAt   DateTime          @default(now())
+  uninstalledAt DateTime?
+  connection    GoogleConnection?
+  settings      WidgetSettings?
+  reviews       Review[]
+  syncLogs      SyncLog[]
+}
+
+model GoogleConnection {
+  id               String    @id @default(cuid())
+  shopId           String    @unique
+  shop             Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  placeId          String
+  placeName        String
+  formattedAddress String?
+  googleMapsUri    String?
+  rating           Float?
+  totalRatings     Int?
+  apiKeyCipher     String?   // AES-256-GCM encrypted merchant-supplied key (optional)
+  status           String    @default("active") // active | error | disabled
+  lastSyncedAt     DateTime?
+  nextSyncAt       DateTime?
+  syncLockUntil    DateTime?
+  lastError        String?
+  failureCount     Int       @default(0)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+model Review {
+  id             String    @id @default(cuid())
+  shopId         String
+  shop           Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  googleReviewId String
+  authorName     String
+  authorPhotoUrl String?
+  authorUri      String?
+  rating         Int
+  text           String
+  language       String?
+  relativeTime   String?
+  publishTime    DateTime?
+  isHidden       Boolean   @default(false)
+  isPinned       Boolean   @default(false)
+  fetchedAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([shopId, googleReviewId])
+  @@index([shopId, isHidden, rating])
+}
+
+model WidgetSettings {
+  id             String   @id @default(cuid())
+  shopId         String   @unique
+  shop           Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  layout         String   @default("carousel") // carousel | grid | badge
+  accentColor    String   @default("#008060")
+  maxReviews     Int      @default(5)
+  minRating      Int      @default(1)
+  showPhotos     Boolean  @default(true)
+  autoplay       Boolean  @default(true)
+  autoplaySpeed  Int      @default(5000)
+  showGoogleLogo Boolean  @default(true)
+  syncIntervalH  Int      @default(12)
+  widgetEnabled  Boolean  @default(true)
+  updatedAt      DateTime @updatedAt
+}
+
+model SyncLog {
+  id         String   @id @default(cuid())
+  shopId     String
+  shop       Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  status     String   // success | error
+  source     String   // cron | manual | onboarding
+  fetched    Int      @default(0)
+  created    Int      @default(0)
+  updated    Int      @default(0)
+  removed    Int      @default(0)
+  durationMs Int?
+  error      String?
+  createdAt  DateTime @default(now())
+
+  @@index([shopId, createdAt])
+}
